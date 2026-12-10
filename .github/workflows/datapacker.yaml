@@ -79,7 +79,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Process Artifacts and Prepare Metadata
         id: processor
@@ -210,21 +210,21 @@ jobs:
 
       - name: Upload Artifact 1
         if: steps.processor.outputs.count >= 1
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.processor.outputs.name_0 }}
           path: ${{ steps.processor.outputs.path_0 }}
 
       - name: Upload Artifact 2
         if: steps.processor.outputs.count >= 2
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.processor.outputs.name_1 }}
           path: ${{ steps.processor.outputs.path_1 }}
 
       - name: Upload Artifact 3
         if: steps.processor.outputs.count >= 3
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.processor.outputs.name_2 }}
           path: ${{ steps.processor.outputs.path_2 }}
